@@ -1,5 +1,6 @@
 package org.example.smarturbanparking.controller;
 
+import org.example.smarturbanparking.dto.LoginResponse;
 import org.example.smarturbanparking.entity.User;
 import org.example.smarturbanparking.service.AuthService;
 import org.springframework.web.bind.annotation.*;
@@ -15,16 +16,16 @@ public class AuthController {
         this.authService = authService;
     }
 
-    // Register
     @PostMapping("/register")
     public User register(@RequestBody User user) {
         return authService.register(user);
     }
 
-    // Login
     @PostMapping("/login")
-    public User login(@RequestParam String username,
-                      @RequestParam String password) {
-        return authService.login(username, password);
+    public LoginResponse login(@RequestBody User user) {
+        return authService.login(
+                user.getUsername(),
+                user.getPassword()
+        );
     }
 }

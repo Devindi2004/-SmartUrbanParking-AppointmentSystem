@@ -1,6 +1,6 @@
 package org.example.smarturbanparking.entity;
 
-import org.example.smarturbanparking.enums.Role;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -17,13 +17,21 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(unique = true)
+    @Column(unique = true, nullable = false)
     private String username;
 
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @Column(nullable = false)
     private String password;
 
     private String phone;
 
     @Enumerated(EnumType.STRING)
     private Role role;
+
+    public enum Role {
+        USER,
+        OWNER,
+        ADMIN
+    }
 }
